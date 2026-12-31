@@ -6,6 +6,11 @@ outer shell. Your original is never changed.
 
 After converting, open the copy, click **Slice**, and check the preview.
 
+## Download
+
+Get the Mac or Windows app from the
+[latest release](https://github.com/allendukes/3MF-color-shell-creator/releases/latest).
+
 ## Build on your own computer
 
 Install Rust from https://rustup.rs (1.95 or newer), then run this in the folder:
@@ -28,6 +33,19 @@ gets a warning the first time you open it:
 - **Mac:** try to open it, then go to System Settings > Privacy & Security and
   click **Open Anyway**.
 - **Windows:** click **More info**, then **Run anyway**.
+
+## Publish a new version
+
+Change `version` in `Cargo.toml` and the version in `build-mac.sh`, run
+`cargo check` to update `Cargo.lock`, and commit. Then push a matching tag:
+
+```
+git push
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+GitHub builds both apps and adds them to the Releases page.
 
 ## Code
 
