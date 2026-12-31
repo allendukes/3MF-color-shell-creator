@@ -33,3 +33,7 @@ gets a warning the first time you open it:
 
 - `src/convert.rs`: the `.3mf` edit, with tests
 - `src/main.rs`: the window
+
+## Thanks to the following:
+**Original Video Inspiration**: https://www.tiktok.com/@doomtools/video/7725511864427253005?_r=1&_t=ZP-9ChAE6kLvgN
+**Claude**
