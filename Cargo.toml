@@ -1,0 +1,18 @@
+[package]
+name = "color-shell"
+version = "0.1.0"
+edition = "2024"
+description = "Drag-and-drop tool that keeps painted colors in a thin shell of a .3mf project"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "default_fonts", "glow", "wayland", "x11"] }
+regex = "1"
+rfd = "0.18"
+serde_json = "1"
+tempfile = "3"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

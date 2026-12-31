@@ -1,0 +1,34 @@
+name: Build
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup update stable && rustup default stable
+      - run: cargo test --locked
+      - run: ./build-mac.sh universal
+      # Zip first: artifact uploads drop the "executable" flag the app needs.
+      - run: ditto -c -k --keepParent "dist/Color Shell.app" Color-Shell-mac.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Color-Shell-mac
+          path: Color-Shell-mac.zip
+  windows:
+    runs-on: windows-latest
+    env:
+      # Bundle the C runtime so the .exe runs on a clean PC.
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup update stable && rustup default stable
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Color-Shell-windows
+          path: target/release/color-shell.exe
